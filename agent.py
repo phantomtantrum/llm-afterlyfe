@@ -9,10 +9,18 @@ def cost(usaget):
 
     return (usaget.usage.input_tokens * price_in + usaget.usage.output_tokens * price_out) / 1_000_000
 
+def delete_history(messages: list) -> None:
+    count = len(messages)
+    messages.clear()
+    print(f"History deleted successfully ({count} messages).")
+    
 
 while True:
     user = input("[*] phntm: ")
     if user == "quit":
+        break
+    if user == "delete":
+        delete_history(messages)
         break
 
     messages.append({'role': 'user', 'content': user})
