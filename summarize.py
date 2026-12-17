@@ -2,28 +2,24 @@
 import anthropic 
 import sys
 
-from httpx2 import stream
-
 client = anthropic.Anthropic()
 
 messages, total = [], 0
-path = sys.argv[1]
-
 
 
 if (len(sys.argv) < 2):
     print('Вкажи файл: python summarize.py report.txt')
     sys.exit(1)
+path = sys.argv[1]
+
 try:
-    with open(sys.argv[1], encoding='utf-8') as f:
+    with open(path, encoding='utf-8') as f:
         text = f.read()
+
 except FileNotFoundError:
     print(f'Файл {sys.argv[1]} не знайдено')
     sys.exit(1)
      
-
-with open(path, encoding='utf-8') as f:
-    text = f.read()
 content = f'<document>\n{text}\n</document>\n\nЗроби звіт за правилами.'
 
 
